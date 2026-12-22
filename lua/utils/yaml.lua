@@ -3,7 +3,7 @@ M = {}
 ---@param bufnr integer
 ---@param new_schema string
 function M.set_yaml_schema(bufnr, new_schema)
-  local bufuri = vim.uri_from_bufnr(bufnr)
+  local bufuri = vim.uri.from_buf(bufnr)
   local client = vim.lsp.get_clients({ bufnr = bufnr })[1]
   local settings = client.settings
 
