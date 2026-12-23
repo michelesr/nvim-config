@@ -6,6 +6,7 @@ local function get_installed_lsp_servers()
   for _, pkg_info in ipairs(registry.get_installed_packages()) do
     for _, type in ipairs(pkg_info.spec.categories) do
       if type == 'LSP' then
+        ---@diagnostic disable-next-line: undefined-field
         lsp[pkg_info.spec.neovim.lspconfig] = true
       end
     end
